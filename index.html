@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Uma pergunta importante ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffe1ec,
+                    #fff5f8
+                );
+
+            color: #333;
+        }
+
+        .card {
+            width: min(92vw, 520px);
+
+            min-height: 330px;
+
+            padding: 42px 28px;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-radius: 28px;
+
+            box-shadow:
+                0 18px 50px
+                rgba(160, 70, 100, 0.18);
+
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(25px, 6vw, 36px);
+
+            line-height: 1.2;
+
+            margin:
+                0 0 35px;
+        }
+
+        .buttons {
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 18px;
+
+            min-height: 54px;
+        }
+
+        button {
+            border: none;
+
+            border-radius: 14px;
+
+            padding:
+                14px 30px;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            touch-action: manipulation;
+
+            -webkit-tap-highlight-color: transparent;
+
+            user-select: none;
+        }
+
+        #yes {
+            background: #e91e63;
+
+            color: white;
+        }
+
+        #no {
+            background: #eeeeee;
+
+            color: #555;
+
+            position: relative;
+
+            z-index: 10;
+        }
+
+        #message {
+            min-height: 28px;
+
+            margin-top: 22px;
+
+            font-size: 17px;
+
+            color: #777;
+        }
+
+        .result {
+            display: none;
+
+            font-size: 23px;
+
+            line-height: 1.45;
+
+            animation:
+                aparecer 0.5s ease;
+        }
+
+        .heart {
+            font-size: 52px;
+
+            margin-bottom: 12px;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+
+                transform:
+                    scale(0.92);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="card">
+
+        <!-- PERGUNTA -->
+        <section id="question">
+
+            <h1>
+                Eu sou a mulher mais inteligente
+                e linda desse mundo? ❤️
+            </h1>
+
+            <div class="buttons">
+
+                <button
+                    type="button"
+                    id="yes"
+                >
+                    Sim
+                </button>
+
+                <button
+                    type="button"
+                    id="no"
+                >
+                    Não
+                </button>
+
+            </div>
+
+            <div id="message"></div>
+
+        </section>
+
+
+        <!-- MENSAGEM FINAL -->
+        <section
+            class="result"
+            id="result"
+        >
+
+            <div class="heart">
+                ❤️
+            </div>
+
+            <div>
+
+                Além de linda, é inteligente.
+
+                <br>
+                <br>
+
+                Te desejo um ótimo dia,
+
+                <br>
+
+                <strong>
+                    mulher mais linda desse mundo.
+                </strong>
+
+                ❤️
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const noButton =
+                    document.getElementById("no");
+
+                const yesButton =
+                    document.getElementById("yes");
+
+                const question =
+                    document.getElementById("question");
+
+                const result =
+                    document.getElementById("result");
+
+                const message =
+                    document.getElementById("message");
+
+
+                let noClicks = 0;
+
+
+                /*
+                 * FUNÇÃO DO BOTÃO "NÃO"
+                 */
+
+                function moveNo(event) {
+
+                    /*
+                     * Impede o comportamento padrão
+                     * do toque no celular.
+                     */
+
+                    if (event) {
+                        event.preventDefault();
+                    }
+
+
+                    noClicks++;
+
+
+                    /*
+                     * Depois de 3 tentativas,
+                     * aparece a mensagem.
+                     */
+
+                    if (noClicks >= 3) {
+
+                        message.textContent =
+                            "Você não desiste? Acho que você está cometendo um erro. 😏";
+
+                    }
+
+
+                    /*
+                     * O botão passa a ser
+                     * posicionado em relação à tela.
+                     */
+
+                    noButton.style.position =
+                        "fixed";
+
+
+                    const margin = 20;
+
+
+                    const maxX =
+                        Math.max(
+                            margin,
+                            window.innerWidth -
+                            noButton.offsetWidth -
+                            margin
+                        );
+
+
+                    const maxY =
+                        Math.max(
+                            margin,
+                            window.innerHeight -
+                            noButton.offsetHeight -
+                            margin
+                        );
+
+
+                    /*
+                     * Escolhe uma posição aleatória.
+                     */
+
+                    const x =
+                        margin +
+                        Math.random() *
+                        Math.max(
+                            1,
+                            maxX - margin
+                        );
+
+
+                    const y =
+                        margin +
+                        Math.random() *
+                        Math.max(
+                            1,
+                            maxY - margin
+                        );
+
+
+                    noButton.style.left =
+                        x + "px";
+
+
+                    noButton.style.top =
+                        y + "px";
+
+                }
+
+
+                /*
+                 * IMPORTANTE:
+                 *
+                 * pointerdown funciona em:
+                 * - iPhone
+                 * - Android
+                 * - computador
+                 *
+                 * Diferente de mouseover,
+                 * que não funciona direito
+                 * em celulares.
+                 */
+
+                noButton.addEventListener(
+                    "pointerdown",
+                    moveNo
+                );
+
+
+                /*
+                 * BOTÃO SIM
+                 */
+
+                yesButton.addEventListener(
+                    "click",
+                    function () {
+
+                        question.style.display =
+                            "none";
+
+
+                        result.style.display =
+                            "block";
+
+                    }
+                );
+
+            }
+
+        );
+
+    </script>
+
+</body>
+</html>
